@@ -1,0 +1,160 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+
+  --bg-canvas: light-dark(#ffffff, #0e0f11);
+  --bg-surface: light-dark(#ffffff, #141518);
+  --bg-well: light-dark(#f5f5f7, #181a1f);
+  --bg-hover: light-dark(#f0f0f3, #202329);
+
+  --border-subtle: light-dark(#e4e4e7, #262930);
+  --border-strong: light-dark(#c8c8cf, #3a3e48);
+
+  --text-primary: light-dark(#111113, #f3f4f6);
+  --text-secondary: light-dark(#52525b, #9ca3af);
+  --text-muted: light-dark(#71717a, #6b7280);
+
+  --accent: light-dark(#111113, #f3f4f6);
+  --brand-accent: light-dark(#71717a, #a1a1aa);
+
+  --cta-bg: light-dark(#111113, #f3f4f6);
+  --cta-fg: light-dark(#ffffff, #111113);
+  --cta-hover: light-dark(#27272a, #e5e7eb);
+
+  --positive: light-dark(#0e7a4b, #34d399);
+  --positive-soft: light-dark(#ecfdf5, #0f291e);
+
+  --warning: light-dark(#9a5b13, #fbbf24);
+  --warning-soft: light-dark(#fffbeb, #292010);
+
+  --danger: light-dark(#c92a2a, #f87171);
+  --danger-soft: light-dark(#fef2f2, #2c1517);
+
+  &:has(> head > meta[name="color-scheme"][content="dark"]) {
+    color-scheme: dark;
+  }
+  &:has(> head > meta[name="color-scheme"][content="light"]) {
+    color-scheme: light;
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--bg-canvas);
+  --color-surface: var(--bg-surface);
+  --color-well: var(--bg-well);
+  --color-hover: var(--bg-hover);
+
+  --color-border: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+
+  --color-ink: var(--text-primary);
+  --color-ink-secondary: var(--text-secondary);
+  --color-ink-muted: var(--text-muted);
+
+  --color-accent: var(--accent);
+  --color-cta-bg: var(--cta-bg);
+  --color-cta-fg: var(--cta-fg);
+  --color-cta-hover: var(--cta-hover);
+
+  --color-positive: var(--positive);
+  --color-positive-soft: var(--positive-soft);
+
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+
+  --font-sans: var(--font-anuphan), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, SFMono-Regular, monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) transparent;
+}
+
+html,
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Hover only on devices that actually hover (Gökhan Kurt #44) */
+@media (hover: hover) {
+  .row-interactive:hover {
+    background-color: var(--bg-hover);
+  }
+  .card-interactive:hover {
+    border-color: var(--border-strong);
+    background-color: var(--bg-well);
+  }
+}
+
+/* Native dialog rules per Modern Web Guidance */
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  background: rgb(14 15 17 / 0.45);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hide native number input spinners */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  appearance: textfield;
+}
+
+/* Focus visibility */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Clean print stylesheet */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main {
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  body,
+  html {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  .print-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+  }
+}
