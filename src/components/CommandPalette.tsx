@@ -84,7 +84,7 @@ export function CommandPalette() {
           onChange={(e) => setQuery(e.target.value)}
           onKeyDown={onKeyDown}
           placeholder="ค้นหาเครื่องมือ เช่น โอที, ภาษี, หารบิล, ลายเซ็น"
-          className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted focus:outline-none"
+          className="flex-1 bg-transparent text-sm text-ink placeholder:text-ink-muted outline-none focus:outline-none focus-visible:outline-none"
         />
         <kbd className="hidden sm:inline font-mono text-xs text-ink-muted">ESC</kbd>
       </div>
