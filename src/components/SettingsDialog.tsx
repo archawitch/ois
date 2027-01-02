@@ -372,7 +372,7 @@ export function SettingsDialog() {
                 />
                 <button
                   type="submit"
-                  disabled={!appNameCheck.ok || appNameInput === profile.appName}
+                  disabled={!appNameCheck.ok || appNameCheck.value === profile.appName}
                   className={`${buttonPrimaryClass} shrink-0 disabled:opacity-40`}
                 >
                   บันทึก
