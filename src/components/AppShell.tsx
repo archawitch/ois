@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useProfile } from "@/lib/profile";
 import { BrandMark } from "./BrandMark";
+import { AppFooter } from "./AppFooter";
 import { CommandPalette } from "./CommandPalette";
 import { SettingsDialog } from "./SettingsDialog";
 
@@ -59,6 +60,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <main className="flex-1 w-full max-w-[960px] mx-auto px-6 py-8">
         {children}
       </main>
+
+      <AppFooter />
 
       <CommandPalette />
       <SettingsDialog />
