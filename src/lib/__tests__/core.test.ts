@@ -309,7 +309,7 @@ describe("table-parser", () => {
 });
 
 describe("app-name", () => {
-  it("accepts English letters A-Z and a-z up to 25 characters", () => {
+  it("accepts English letters A-Z and a-z up to 20 characters", () => {
     assert.deepEqual(validateAppName(DEFAULT_APP_NAME), { ok: true, value: DEFAULT_APP_NAME });
     assert.deepEqual(validateAppName("OisApp"), { ok: true, value: "OisApp" });
     assert.deepEqual(validateAppName("myApp"), { ok: true, value: "myApp" });
@@ -328,9 +328,9 @@ describe("app-name", () => {
     assert.equal(validateAppName("A".repeat(APP_NAME_MAX_LENGTH + 1)).ok, false);
   });
 
-  it("falls back to default app name when stored value is invalid or legacy", () => {
+  it("falls back to default app name when stored value is invalid", () => {
     assert.equal(normalizeStoredAppName("MyDesk"), "MyDesk");
-    assert.equal(normalizeStoredAppName("ohisasjetmam"), DEFAULT_APP_NAME);
+    assert.equal(normalizeStoredAppName("ohisasjetmam"), "ohisasjetmam");
     assert.equal(normalizeStoredAppName("ชื่อแอป"), DEFAULT_APP_NAME);
     assert.equal(normalizeStoredAppName("bad123"), DEFAULT_APP_NAME);
     assert.equal(normalizeStoredAppName(undefined), DEFAULT_APP_NAME);

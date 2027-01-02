@@ -1,5 +1,5 @@
-export const DEFAULT_APP_NAME = "youcannameyourapphere";
-export const APP_NAME_MAX_LENGTH = 25;
+export const DEFAULT_APP_NAME = "oisym";
+export const APP_NAME_MAX_LENGTH = 20;
 
 export type AppNameValidation =
   | { ok: true; value: string }
@@ -23,6 +23,5 @@ export function validateAppName(raw: string): AppNameValidation {
 export function normalizeStoredAppName(raw: unknown): string {
   if (typeof raw !== "string") return DEFAULT_APP_NAME;
   const result = validateAppName(raw);
-  if (!result.ok || result.value === "ohisasjetmam") return DEFAULT_APP_NAME;
-  return result.value;
+  return result.ok ? result.value : DEFAULT_APP_NAME;
 }
